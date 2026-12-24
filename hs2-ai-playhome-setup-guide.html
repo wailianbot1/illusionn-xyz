@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ILLUSION 经典 3D 作品 PC 安装、BepInEx 插件与角色卡排查实操笔记</title>
+<meta name="description" content="ILLUSION 经典 3D 作品 PC 安装、BepInEx 插件与角色卡排查实操笔记">
+<link rel="canonical" href="https://wailianbot1.github.io/illusionn-xyz/hs2-ai-playhome-setup-guide.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/illusionn-xyz/">资料笔记</a></p>
+<h1>ILLUSION 经典 3D 作品 PC 安装、BepInEx 插件与角色卡排查实操笔记</h1>
+<p>说明：本文为独立整理的 PC 端技术排查与资料导航笔记，与 ILLUSION、ILLGAMES 无隶属关系；涉及的全部作品均仅 PC、无手机版，且不提供任何第三方网盘或外部下载链接。</p>
+<p>很多玩家在搜索 illusion games 或 i社 经典 3D 作品资料时，最常卡在三个环节：第一是整合包解压后启动闪退或黑屏，第二是 BepInEx 插件框架和汉化补丁版本对不上导致界面乱码，第三是导入人物卡后服装、发型或滑块丢失。本文围绕 Honey Select 2（HS2）、AI 少女（AI-Shoujo）与 PlayHome 三款经典作品，把近期整理出的高频排错步骤串成一份可直接对照执行的清单，方便按具体症状直接跳转对应专题页。</p>
+<h2>一、Honey Select 2（HS2）启动闪退与整合包环境核对</h2>
+<p>HS2 整合包体积通常较大，绝大多数闪退并非硬件带不动，而是基础环境没有一次配齐。动手排查前建议按下面四步依次确认：</p>
+<ol><li><strong>路径与解压完整性</strong>：目录必须放在纯英文、无空格的浅层路径（例如 `D:\HS2`），避免触发 Windows 260 字符路径上限或中文路径导致插件读取失败；分卷压缩包需全部放在同一文件夹内，由首卷统一解压。详细目录规范可对照 <a href="https://illusionn.xyz/t/guide/jieya-lujing/?utm_source=github">解压与纯英文路径排查</a>。</li><li><strong>基础运行库</strong>：确保系统已安装 Visual C++ 运行库合集（x86 与 x64）、DirectX 运行库以及对应版本的 .NET Framework，缺失运行库通常会表现为双击启动程序无反应或弹出 DLL 报错。清单见 <a href="https://illusionn.xyz/t/guide/yunxingku/?utm_source=github">Windows 运行库补齐指南</a>。</li><li><strong>版本差异与整合包挑选</strong>：准备入手整合包前，先弄清基础本体、扩展包与常见插件合集的对应关系，避免把旧版补丁覆盖到新版主程序里。可先看 <a href="https://illusionn.xyz/t/honey-select/hs2-zhenghebao/?utm_source=github">HS2 整合包挑选与结构说明</a> 以及 <a href="https://illusionn.xyz/t/honey-select/hs1-vs-hs2/?utm_source=github">HS1 与 HS2 核心区别对比</a>。</li><li><strong>闪退日志定位</strong>：如果启动后秒退，先打开游戏根目录下的 `BepInEx\LogOutput.log`，重点看首个 `ERROR` 或 `MissingMethodException` 报错行，通常能直接定位到冲突插件。完整排错步骤见 <a href="https://illusionn.xyz/t/honey-select/hs2-shantui/?utm_source=github">HS2 闪退与黑屏排查</a>。</li></ol>
+<h2>二、BepInEx 插件框架、汉化与 VR 模式配置要点</h2>
+<p>HS2、AI 少女和 PlayHome 都高度依赖 BepInEx 加载汉化、解限滑块与画质增强插件。插件失效时，先检查 `winhttp.dll` 与 `doorstop_config.ini` 是否仍在游戏根目录，以及是否被系统安全软件误隔离。</p>
+<ul><li><strong>插件与汉化</strong>：如果界面仍是日文或英文，核对 `BepInEx\plugins\XUnity.AutoTranslator` 是否正常运行，再对照 <a href="https://illusionn.xyz/t/honey-select/hs2-bepinex/?utm_source=github">HS2 BepInEx 插件排查</a>、<a href="https://illusionn.xyz/t/honey-select/hs2-hanhua/?utm_source=github">HS2 汉化与乱码修复</a> 以及通用版的 <a href="https://illusionn.xyz/t/guide/bepinex/?utm_source=github">BepInEx 框架安装与日志排查</a>。</li><li><strong>存档与备份</strong>：更新大型整合包前，务必先单独备份 `UserData` 目录下的角色卡、场景卡与存档文件，防止覆盖丢失。具体路径参考 <a href="https://illusionn.xyz/t/honey-select/hs2-cundang/?utm_source=github">HS2 存档与 UserData 备份说明</a>。</li><li><strong>VR 运行调优</strong>：使用头显游玩前确认 SteamVR 已正常识别，并适当调低阴影与抗锯齿档位以稳定帧率。参数建议见 <a href="https://illusionn.xyz/t/honey-select/hs2-vr/?utm_source=github">HS2 VR 模式配置</a> 与 <a href="https://illusionn.xyz/t/guide/vr/?utm_source=github">通用 VR 帧率优化指南</a>。</li></ul>
+<h2>三、AI 少女与 PlayHome 人物卡、MOD 与版本对照</h2>
+<p>不同作品之间的人物卡不能直接盲目混用，尤其是 AI 少女与 HS2 虽然底层框架接近，但仍需要确认 `mods` 目录下的 zipmod 依赖包齐全，否则读卡时会出现服装透明或发型缺失。</p>
+<ul><li><strong>AI 少女方向</strong>：想理清 Steam 版与日文版在补丁、插件兼容上的差异，可先读 <a href="https://illusionn.xyz/t/ai-shoujo/steam-vs-riban/?utm_source=github">AI 少女 Steam 版与日版区别</a>；遇到 MOD 不生效、人物卡缺件或闪退，分别对照 <a href="https://illusionn.xyz/t/ai-shoujo/mod/?utm_source=github">AI 少女 MOD 管理</a>、<a href="https://illusionn.xyz/t/ai-shoujo/renwuka/?utm_source=github">AI 少女人物卡导入排查</a>、<a href="https://illusionn.xyz/t/ai-shoujo/shantui/?utm_source=github">AI 少女闪退修复</a> 与 <a href="https://illusionn.xyz/t/ai-shoujo/hanhua/?utm_source=github">AI 少女汉化说明</a>。</li><li><strong>PlayHome 方向</strong>：PlayHome 对低配电脑相对友好，但更依赖正确的汉化编码与插件顺序。可按需查看 <a href="https://illusionn.xyz/t/playhome/peizhi/?utm_source=github">PlayHome 硬件配置与画面调优</a>、<a href="https://illusionn.xyz/t/playhome/hanhua/?utm_source=github">PlayHome 汉化与字体排查</a>、<a href="https://illusionn.xyz/t/playhome/mod/?utm_source=github">PlayHome MOD 目录规范</a> 和 <a href="https://illusionn.xyz/t/playhome/renwuka/?utm_source=github">PlayHome 人物卡导入指南</a>。</li><li><strong>跨作品人物卡兼容</strong>：需要跨版本迁移角色卡或排查缺件编号时，建议结合 <a href="https://illusionn.xyz/t/guide/renwuka-compat/?utm_source=github">人物卡兼容与缺件排查总表</a> 与 <a href="https://illusionn.xyz/t/guide/steam-vs-riban/?utm_source=github">Steam 版与日版通用对照</a>。</li></ul>
+<h2>四、一站式专题索引与网络访问提示</h2>
+<p>如果想按作品或报错关键词快速检索更多 PC 端排查专题，可以直接从 <a href="https://illusionn.xyz/t/guide/?utm_source=github">illusionn.xyz 专题总目录</a> 与 <a href="https://illusionn.xyz/t/keywords/?utm_source=github">高频关键词索引页</a> 进入，也可以访问 <a href="https://illusiong.com/?utm_source=github">illusiong.com 主站入口</a> 获取更完整的整理内容。查阅海外资料页或同步 SteamVR 相关组件时如遇网络不稳定，可按需了解 <a href="https://xiaoyaog.com/?utm_source=github">逍遥阁安卓加速工具</a>。再次提醒：本文与 ILLUSION、ILLGAMES 无隶属关系，全部内容仅面向 PC 端，无手机版。</p>
+</body>
+</html>
