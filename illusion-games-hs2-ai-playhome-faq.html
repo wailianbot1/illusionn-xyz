@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>illusion games 与 i社 3D 作品 PC 常见报错、人物卡缺件与版本选择问答</title>
+<meta name="description" content="illusion games 与 i社 3D 作品 PC 常见报错、人物卡缺件与版本选择问答">
+<link rel="canonical" href="https://wailianbot1.github.io/illusionn-xyz/illusion-games-hs2-ai-playhome-faq.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/illusionn-xyz/">资料笔记</a></p>
+<h1>illusion games 与 i社 3D 作品 PC 常见报错、人物卡缺件与版本选择问答</h1>
+<p>说明：本文为独立整理的 PC 端技术排查与资料导航，与 ILLUSION、ILLGAMES 无隶属关系；涉及的全部作品均仅 PC、无手机版，且不提供任何第三方网盘或外部下载链接。</p>
+<p>近期很多搜索 illusion games 或 i社 经典 3D 捏人作品的玩家，在真正把游戏装进电脑后，最容易卡在几个具体问题上：比如分不清 Honey Select 一代与二代该先玩哪部、导入 AI 少女人物卡后衣服发色丢失、升级 HS2 整合包时不小心把旧存档覆盖掉，或者在低配笔记本上跑 PlayHome 帧率掉得厉害。本文把这几个高频痛点按问答形式拆开整理，并附上可直接对照的站内专题入口，方便快速定位解决办法。</p>
+<h2>一、Honey Select 一代和二代有什么区别？新手应该怎么选？</h2>
+<p>两代作品在画质引擎、人物捏脸自由度与插件生态上差异明显。Honey Select 2（HS2）在光影表现、服装材质与后期 BepInEx 插件支持上更完整，整合包资源也最丰富；而一代在部分老旧硬件上的门槛略低。如果硬盘空间和显卡条件允许，多数玩家会优先选择二代，想先看两代在引擎、地图和素材上的逐项对比，可以直接参考 <a href="https://illusionn.xyz/t/honey-select/hs1-vs-hs2/?utm_source=github">HS1 与 HS2 详细对比</a> 以及 <a href="https://illusionn.xyz/t/honey-select/hs2-zhenghebao/?utm_source=github">HS2 整合包结构与挑选指南</a>。</p>
+<h2>二、HS2 更新整合包前怎么备份存档？BepInEx 和 VR 怎么调才不闪退？</h2>
+<p>很多玩家重装或升级 HS2 整合包后发现自己辛辛苦苦捏的角色卡和工作室场景全不见了，原因几乎都是直接覆盖了根目录。正确做法是在任何覆盖操作前，先把根目录下的 UserData 文件夹整包复制到独立盘符，里面保存着角色卡、服装卡、坐标卡与游玩进度。具体目录清单可对照 <a href="https://illusionn.xyz/t/honey-select/hs2-cundang/?utm_source=github">HS2 存档与 UserData 备份说明</a>。</p>
+<p>如果启动后弹出插件报错、菜单栏不显示或中文汉化失效，优先检查 BepInEx 框架核心文件有没有被系统自带防护误删，再逐条核对 <a href="https://illusionn.xyz/t/honey-select/hs2-bepinex/?utm_source=github">HS2 BepInEx 插件排查</a>、<a href="https://illusionn.xyz/t/guide/bepinex/?utm_source=github">通用 BepInEx 安装与日志排查</a>、<a href="https://illusionn.xyz/t/honey-select/hs2-shantui/?utm_source=github">HS2 闪退排查步骤</a> 与 <a href="https://illusionn.xyz/t/honey-select/hs2-hanhua/?utm_source=github">HS2 汉化与乱码修复</a>。准备接入头显体验立体视角的玩家，建议先关闭不必要的全局后期特效并锁定渲染倍率，参数参考 <a href="https://illusionn.xyz/t/honey-select/hs2-vr/?utm_source=github">HS2 VR 模式配置</a> 与 <a href="https://illusionn.xyz/t/guide/vr/?utm_source=github">通用 VR 帧率优化指南</a>。</p>
+<h2>三、AI 少女人物卡导入后缺衣服、头发变白怎么办？Steam 版和日版能混用补丁吗？</h2>
+<p>AI 少女人物卡本质上是一张带有扩展数据的 PNG 图片，如果放进对应文件夹后读卡出现身体正常但服装透明、发型缺失或脸型走样，说明缺少这张卡片依赖的 zipmod 素材包，或者缺少对应的滑块扩展插件。排查思路是先打开日志看缺失的 GUID 编号，再补齐对应依赖，详细步骤见 <a href="https://illusionn.xyz/t/ai-shoujo/renwuka/?utm_source=github">AI 少女人物卡导入与缺件排查</a>、<a href="https://illusionn.xyz/t/ai-shoujo/mod/?utm_source=github">AI 少女 MOD 目录管理</a> 以及 <a href="https://illusionn.xyz/t/guide/renwuka-compat/?utm_source=github">跨作品人物卡兼容总表</a>。</p>
+<p>关于版本差异，Steam 版与日文原版在程序目录结构和部分补丁适配上并不完全一致，盲目套用不同版本的覆盖包很容易引发启动闪退。建议先对照 <a href="https://illusionn.xyz/t/ai-shoujo/steam-vs-riban/?utm_source=github">AI 少女 Steam 版与日版区别</a> 和 <a href="https://illusionn.xyz/t/guide/steam-vs-riban/?utm_source=github">通用版本差异说明</a>，再结合 <a href="https://illusionn.xyz/t/ai-shoujo/shantui/?utm_source=github">AI 少女闪退修复</a> 与 <a href="https://illusionn.xyz/t/ai-shoujo/hanhua/?utm_source=github">AI 少女汉化说明</a> 做一次完整核对。</p>
+<h2>四、PlayHome 低配电脑怎么优化？解压路径和运行库有哪些坑？</h2>
+<p>PlayHome 对硬件的要求比 HS2 和 AI 少女低一档，但如果电脑里缺少基础的 Visual C++ 或 DirectX 运行库，或者解压目录带有中文与过长文件夹名，同样会出现黑屏无响应。建议把基础环境排查放在第一步：先看 <a href="https://illusionn.xyz/t/guide/jieya-lujing/?utm_source=github">纯英文浅层路径与分卷解压规范</a> 和 <a href="https://illusionn.xyz/t/guide/yunxingku/?utm_source=github">Windows 运行库补齐清单</a>，再按需查阅 <a href="https://illusionn.xyz/t/playhome/peizhi/?utm_source=github">PlayHome 硬件配置与低配优化</a>、<a href="https://illusionn.xyz/t/playhome/mod/?utm_source=github">PlayHome MOD 放置说明</a>、<a href="https://illusionn.xyz/t/playhome/hanhua/?utm_source=github">PlayHome 汉化与字体排查</a> 与 <a href="https://illusionn.xyz/t/playhome/renwuka/?utm_source=github">PlayHome 人物卡导入指南</a>。</p>
+<h2>五、更多专题索引与访问说明</h2>
+<p>想按作品名称或具体报错关键词快速查找其余 PC 排查文章，可以直接进入 <a href="https://illusionn.xyz/t/guide/?utm_source=github">illusionn.xyz 专题总目录</a> 与 <a href="https://illusionn.xyz/t/keywords/?utm_source=github">高频关键词检索页</a>，也可以前往 <a href="https://illusiong.com/?utm_source=github">illusiong.com 主站入口</a> 浏览完整内容。查阅海外技术资料或同步相关组件时如遇网络卡顿，可按需了解 <a href="https://xiaoyaog.com/?utm_source=github">逍遥阁安卓加速工具</a>。最后再次说明：本文与 ILLUSION、ILLGAMES 无隶属关系，所有作品均仅 PC、无手机版。</p>
+</body>
+</html>
